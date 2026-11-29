@@ -12,7 +12,7 @@ Tech Stack
 
 Framework: Next.js (App Router)
 Deployment: Vercel (Hobby plan, auto-deploy from main)
-AI: Anthropic Claude API — model claude-sonnet-4-5 via ANTHROPIC_API_KEY
+AI: Anthropic Claude API — model claude-sonnet-5-5 via ANTHROPIC_API_KEY
 Email: Resend (RESEND_API_KEY) — domain verified
 Rate limiting: Upstash Redis (UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN)
 Analytics: Google Analytics G-3KW7DZZNPL via Next.js Script component
@@ -71,7 +71,7 @@ All secrets in Vercel environment variables only — never in code or repo
 AI / API Configuration
 
 
-Model: claude-sonnet-4-5
+Model: claude-sonnet-5-5 (thinking kept off via thinking.between_tools to preserve behavior/cost)
 max_tokens is intentionally reduced for cost control — do not increase without asking
 Auto-reload for Anthropic credits is disabled — do not enable it
 Streaming was evaluated and reverted — the UX is spinner-then-full-render, not streaming
