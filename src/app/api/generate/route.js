@@ -40,8 +40,12 @@ export async function POST(request) {
     const msgs = messages || [{ role: "user", content: prompt }];
 
     const message = await client.messages.create({
-      model: "claude-sonnet-4-5",
+      model: "claude-sonnet-5-5",
       max_tokens: maxTokens || 4000,
+      // Keep thinking off to preserve current behavior/cost (Sonnet 5.5 turns it
+      // on by default); "disabled" is rejected on this model, so use between_tools,
+      // which does no thinking when there are no tools in the request.
+      thinking: { type: "between_tools" },
       messages: msgs,
     });
 
